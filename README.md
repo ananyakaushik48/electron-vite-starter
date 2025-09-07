@@ -1,69 +1,108 @@
-# React + TypeScript + Vite
+# Electron
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern Electron desktop application built with React, TypeScript, and Vite.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Electron** - Desktop application framework
+- **React 19** - UI framework
+- **TypeScript** - Type safety
+- **Vite** - Fast build tool and dev server
+- **ESLint** - Code linting
 
-## Expanding the ESLint configuration
+## Prerequisites
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Node.js (version 18 or higher)
+- npm (comes with Node.js)
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Installation
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd lmn8-electron
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+## Development
+
+To start the application in development mode:
+
+```bash
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+This command runs both the React development server and Electron in parallel with hot reloading.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Individual Development Commands
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Start React dev server only: `npm run dev:react`
+- Start Electron only: `npm run dev:electron`
+- Transpile Electron TypeScript: `npm run transpile:electron`
+
+## Building
+
+Build the application for production:
+
+```bash
+npm run build
 ```
+
+This compiles TypeScript and builds the React application using Vite.
+
+## Distribution
+
+Create distributable packages for different platforms:
+
+### macOS (ARM64)
+```bash
+npm run dist:mac
+```
+
+### Windows (x64)
+```bash
+npm run dist:win
+```
+
+### Linux (x64)
+```bash
+npm run dist:linux
+```
+
+## Code Quality
+
+Run ESLint to check code quality:
+
+```bash
+npm run lint
+```
+
+Preview the built application:
+
+```bash
+npm run preview
+```
+
+## Project Structure
+
+- `src/` - Source code
+  - `electron/` - Electron main process code
+  - React components and application code
+- `dist-electron/` - Compiled Electron code
+- `dist/` - Built React application
+
+## Scripts Reference
+
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Start development mode (React + Electron) |
+| `npm run build` | Build for production |
+| `npm run lint` | Run ESLint |
+| `npm run preview` | Preview built application |
+| `npm run dist:mac` | Create macOS distribution |
+| `npm run dist:win` | Create Windows distribution |
+| `npm run dist:linux` | Create Linux distribution |
